@@ -1,0 +1,266 @@
+---
+const pricePlans = [
+	{
+		title: 'Эвакуатор',
+		subtitle: 'Легковые автомобили',
+		price: 'от 2000',
+		features: [
+			'Подача в течение 15-30 минут',
+			'Первые 5 км бесплатно',
+			'Опытный водитель',
+			'Погрузка и разгрузка',
+			'Работа по городу и области'
+		],
+		popular: false
+	},
+	{
+		title: 'Манипулятор',
+		subtitle: 'Грузоперевозки',
+		price: 'от 3500',
+		features: [
+			'Грузоподъемность до 10 тонн',
+			'Стрела до 12 метров',
+			'Профессиональный крановщик',
+			'Погрузочно-разгрузочные работы',
+			'Перевозка стройматериалов',
+			'Безопасная транспортировка'
+		],
+		popular: true
+	},
+	{
+		title: 'Спецтехника',
+		subtitle: 'Негабаритные грузы',
+		price: 'от 5000',
+		features: [
+			'Эвакуация спецтехники',
+			'Любые габариты и вес',
+			'Страхование груза',
+			'Опытная команда',
+			'Индивидуальный подход'
+		],
+		popular: false
+	}
+];
+---
+
+<section id="prices">
+	<div class="container">
+		<div class="section-header">
+			<h2>Стоимость услуг</h2>
+			<p>Прозрачные цены без скрытых платежей</p>
+		</div>
+		<div class="prices-grid">
+			{pricePlans.map(plan => (
+				<div class={`price-card ${plan.popular ? 'popular' : ''}`}>
+					{plan.popular && <div class="badge">Популярно</div>}
+					<h3>{plan.title}</h3>
+					<p class="subtitle">{plan.subtitle}</p>
+					<div class="price">
+						<span class="amount">{plan.price}</span>
+						<span class="currency">₽/час</span>
+					</div>
+					<ul class="features">
+						{plan.features.map(feature => (
+							<li>{feature}</li>
+						))}
+					</ul>
+					<a href="#contact" class="btn">Заказать</a>
+				</div>
+			))}
+		</div>
+		<div class="price-note">
+			<p><strong>Обратите внимание:</strong> Точная стоимость рассчитывается индивидуально в зависимости от расстояния, типа груза и сложности работ. Позвоните нам для получения точного расчета.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	#prices {
+		background: #f8f9fa;
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.section-header h2 {
+		font-size: 42px;
+		color: #1a1a1a;
+		margin-bottom: 16px;
+	}
+
+	.section-header p {
+		font-size: 20px;
+		color: #666;
+	}
+
+	.prices-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 32px;
+		margin-bottom: 48px;
+	}
+
+	.price-card {
+		background: white;
+		padding: 40px 32px;
+		border-radius: 16px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		transition: all 0.3s ease;
+		border: 2px solid transparent;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.price-card:hover {
+		transform: translateY(-8px);
+		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+	}
+
+	.price-card.popular {
+		border-color: #FFA500;
+		box-shadow: 0 8px 30px rgba(255, 165, 0, 0.2);
+	}
+
+	.badge {
+		position: absolute;
+		top: -12px;
+		right: 32px;
+		background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+		color: white;
+		padding: 6px 16px;
+		border-radius: 20px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.price-card h3 {
+		font-size: 28px;
+		color: #1a1a1a;
+		margin-bottom: 8px;
+	}
+
+	.subtitle {
+		color: #666;
+		font-size: 16px;
+		margin-bottom: 24px;
+	}
+
+	.price {
+		margin-bottom: 32px;
+		padding-bottom: 32px;
+		border-bottom: 2px solid #f0f0f0;
+	}
+
+	.amount {
+		font-size: 48px;
+		font-weight: 800;
+		color: #1a1a1a;
+	}
+
+	.currency {
+		font-size: 20px;
+		color: #666;
+		margin-left: 4px;
+	}
+
+	.features {
+		list-style: none;
+		margin-bottom: 32px;
+		flex-grow: 1;
+	}
+
+	.features li {
+		padding: 12px 0;
+		padding-left: 28px;
+		position: relative;
+		color: #444;
+		font-size: 15px;
+		line-height: 1.5;
+	}
+
+	.features li::before {
+		content: '✓';
+		position: absolute;
+		left: 0;
+		color: #FFA500;
+		font-weight: bold;
+		font-size: 18px;
+	}
+
+	.btn {
+		display: block;
+		text-align: center;
+		padding: 16px 32px;
+		background: #1a1a1a;
+		color: white;
+		border-radius: 10px;
+		font-size: 16px;
+		font-weight: 600;
+		transition: all 0.3s ease;
+		border: 2px solid #1a1a1a;
+	}
+
+	.btn:hover {
+		background: transparent;
+		color: #1a1a1a;
+	}
+
+	.price-card.popular .btn {
+		background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+		border-color: #FFA500;
+		color: white;
+	}
+
+	.price-card.popular .btn:hover {
+		background: transparent;
+		color: #FFA500;
+	}
+
+	.price-note {
+		background: white;
+		padding: 24px 32px;
+		border-radius: 12px;
+		border-left: 4px solid #FFA500;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+	}
+
+	.price-note p {
+		color: #666;
+		font-size: 15px;
+		line-height: 1.6;
+	}
+
+	.price-note strong {
+		color: #1a1a1a;
+	}
+
+	@media (max-width: 768px) {
+		.section-header h2 {
+			font-size: 32px;
+		}
+
+		.section-header p {
+			font-size: 18px;
+		}
+
+		.prices-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+
+		.price-card {
+			padding: 32px 24px;
+		}
+
+		.amount {
+			font-size: 40px;
+		}
+
+		.currency {
+			font-size: 18px;
+		}
+	}
+</style>

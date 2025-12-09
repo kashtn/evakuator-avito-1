@@ -1,0 +1,184 @@
+---
+---
+
+<footer>
+	<div class="container">
+		<div class="footer-content">
+			<div class="footer-section">
+				<h3 class="footer-logo">Эвакуатор 24/7</h3>
+				<p>Надежная эвакуация автомобилей и аренда манипулятора в любое время суток.</p>
+				<div class="social-links">
+					<a href="#" class="social-link" aria-label="Telegram">📱</a>
+					<a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+					<a href="#" class="social-link" aria-label="Viber">📞</a>
+				</div>
+			</div>
+
+			<div class="footer-section">
+				<h4>Услуги</h4>
+				<ul>
+					<li><a href="#services">Эвакуатор</a></li>
+					<li><a href="#services">Манипулятор</a></li>
+					<li><a href="#services">Спецтехника</a></li>
+					<li><a href="#prices">Цены</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h4>Информация</h4>
+				<ul>
+					<li><a href="#advantages">О компании</a></li>
+					<li><a href="#advantages">Преимущества</a></li>
+					<li><a href="#contact">Контакты</a></li>
+					<li><a href="#">Политика конфиденциальности</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-section">
+				<h4>Контакты</h4>
+				<ul class="contact-list">
+					<li>
+						<strong>Телефон:</strong><br>
+						<a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a>
+					</li>
+					<li>
+						<strong>Режим работы:</strong><br>
+						Круглосуточно, без выходных
+					</li>
+					<li>
+						<strong>География:</strong><br>
+						Весь город и область
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>&copy; 2024 Эвакуатор 24/7. Все права защищены.</p>
+			<p>Быстрая и надежная эвакуация автомобилей</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		background: #1a1a1a;
+		color: rgba(255, 255, 255, 0.8);
+		padding: 60px 0 30px;
+	}
+
+	.footer-content {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr 1.5fr;
+		gap: 40px;
+		margin-bottom: 40px;
+		padding-bottom: 40px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.footer-section h3,
+	.footer-section h4 {
+		color: white;
+		margin-bottom: 20px;
+	}
+
+	.footer-logo {
+		font-size: 24px;
+		font-weight: 800;
+		color: #FFA500;
+	}
+
+	.footer-section p {
+		line-height: 1.6;
+		margin-bottom: 20px;
+		font-size: 15px;
+	}
+
+	.social-links {
+		display: flex;
+		gap: 12px;
+	}
+
+	.social-link {
+		width: 44px;
+		height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.05);
+		border-radius: 10px;
+		font-size: 20px;
+		transition: all 0.3s ease;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.social-link:hover {
+		background: rgba(255, 165, 0, 0.2);
+		border-color: #FFA500;
+		transform: translateY(-2px);
+	}
+
+	.footer-section ul {
+		list-style: none;
+	}
+
+	.footer-section ul li {
+		margin-bottom: 12px;
+	}
+
+	.footer-section ul li a {
+		color: rgba(255, 255, 255, 0.7);
+		transition: color 0.3s ease;
+		font-size: 15px;
+	}
+
+	.footer-section ul li a:hover {
+		color: #FFA500;
+	}
+
+	.contact-list li {
+		margin-bottom: 16px;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.contact-list strong {
+		color: white;
+		font-size: 15px;
+	}
+
+	.contact-list a {
+		color: #FFA500;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.footer-bottom {
+		text-align: center;
+		padding-top: 30px;
+	}
+
+	.footer-bottom p {
+		margin: 8px 0;
+		font-size: 14px;
+		color: rgba(255, 255, 255, 0.5);
+	}
+
+	@media (max-width: 968px) {
+		footer {
+			padding: 40px 0 20px;
+		}
+
+		.footer-content {
+			grid-template-columns: 1fr 1fr;
+			gap: 32px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.footer-content {
+			grid-template-columns: 1fr;
+			gap: 32px;
+		}
+	}
+</style>

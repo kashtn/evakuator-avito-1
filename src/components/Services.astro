@@ -1,0 +1,150 @@
+---
+const services = [
+	{
+		icon: '🚗',
+		title: 'Эвакуатор',
+		description: 'Быстрая и безопасная эвакуация легковых автомобилей, джипов и микроавтобусов в любую точку города и области',
+		features: ['Грузоподъемность до 3 тонн', 'Частичная или полная погрузка', 'Работаем с любыми авто']
+	},
+	{
+		icon: '🏗️',
+		title: 'Манипулятор',
+		description: 'Аренда манипулятора для перевозки строительных материалов, оборудования и крупногабаритных грузов',
+		features: ['Грузоподъемность до 10 тонн', 'Стрела до 12 метров', 'Опытные крановщики']
+	},
+	{
+		icon: '🔧',
+		title: 'Спецтехника',
+		description: 'Эвакуация и транспортировка спецтехники, строительного оборудования и негабаритных грузов',
+		features: ['Работа с любыми габаритами', 'Профессиональная погрузка', 'Страхование грузов']
+	}
+];
+---
+
+<section id="services">
+	<div class="container">
+		<div class="section-header">
+			<h2>Наши услуги</h2>
+			<p>Полный спектр услуг эвакуации и грузоперевозок</p>
+		</div>
+		<div class="services-grid">
+			{services.map(service => (
+				<article class="service-card">
+					<div class="service-icon">{service.icon}</div>
+					<h3>{service.title}</h3>
+					<p class="service-description">{service.description}</p>
+					<ul class="service-features">
+						{service.features.map(feature => (
+							<li>{feature}</li>
+						))}
+					</ul>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	#services {
+		background: #f8f9fa;
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.section-header h2 {
+		font-size: 42px;
+		color: #1a1a1a;
+		margin-bottom: 16px;
+	}
+
+	.section-header p {
+		font-size: 20px;
+		color: #666;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: 32px;
+	}
+
+	.service-card {
+		background: white;
+		padding: 40px 32px;
+		border-radius: 16px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		transition: all 0.3s ease;
+		border: 2px solid transparent;
+	}
+
+	.service-card:hover {
+		transform: translateY(-8px);
+		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+		border-color: #FFA500;
+	}
+
+	.service-icon {
+		font-size: 56px;
+		margin-bottom: 24px;
+	}
+
+	.service-card h3 {
+		font-size: 28px;
+		color: #1a1a1a;
+		margin-bottom: 16px;
+	}
+
+	.service-description {
+		color: #666;
+		font-size: 16px;
+		line-height: 1.6;
+		margin-bottom: 24px;
+	}
+
+	.service-features {
+		list-style: none;
+	}
+
+	.service-features li {
+		padding: 10px 0;
+		padding-left: 28px;
+		position: relative;
+		color: #444;
+		font-size: 15px;
+	}
+
+	.service-features li::before {
+		content: '✓';
+		position: absolute;
+		left: 0;
+		color: #FFA500;
+		font-weight: bold;
+		font-size: 18px;
+	}
+
+	@media (max-width: 768px) {
+		.section-header h2 {
+			font-size: 32px;
+		}
+
+		.section-header p {
+			font-size: 18px;
+		}
+
+		.services-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+
+		.service-card {
+			padding: 32px 24px;
+		}
+
+		.service-card h3 {
+			font-size: 24px;
+		}
+	}
+</style>

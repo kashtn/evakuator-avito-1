@@ -1,0 +1,186 @@
+---
+const advantages = [
+	{
+		icon: '⚡',
+		title: 'Быстрая подача',
+		description: 'Прибываем на место через 15-30 минут после вызова'
+	},
+	{
+		icon: '🕐',
+		title: 'Работаем 24/7',
+		description: 'Круглосуточная диспетчерская служба без выходных'
+	},
+	{
+		icon: '💰',
+		title: 'Фиксированная цена',
+		description: 'Стоимость не меняется после согласования заказа'
+	},
+	{
+		icon: '👨‍🔧',
+		title: 'Опытные водители',
+		description: 'Профессионалы с опытом работы от 5 лет'
+	},
+	{
+		icon: '🛡️',
+		title: 'Безопасность',
+		description: 'Современная техника и страхование перевозимых грузов'
+	},
+	{
+		icon: '📞',
+		title: 'Поддержка клиентов',
+		description: 'Консультации и помощь на всех этапах работы'
+	}
+];
+---
+
+<section id="advantages">
+	<div class="container">
+		<div class="section-header">
+			<h2>Почему выбирают нас</h2>
+			<p>Наши преимущества, которые оценили тысячи клиентов</p>
+		</div>
+		<div class="advantages-grid">
+			{advantages.map(advantage => (
+				<div class="advantage-card">
+					<div class="advantage-icon">{advantage.icon}</div>
+					<h3>{advantage.title}</h3>
+					<p>{advantage.description}</p>
+				</div>
+			))}
+		</div>
+		<div class="stats">
+			<div class="stat-item">
+				<div class="stat-number">5000+</div>
+				<div class="stat-label">Выполненных заказов</div>
+			</div>
+			<div class="stat-item">
+				<div class="stat-number">15 мин</div>
+				<div class="stat-label">Среднее время подачи</div>
+			</div>
+			<div class="stat-item">
+				<div class="stat-number">24/7</div>
+				<div class="stat-label">Работаем круглосуточно</div>
+			</div>
+			<div class="stat-item">
+				<div class="stat-number">100%</div>
+				<div class="stat-label">Гарантия качества</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	#advantages {
+		background: white;
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.section-header h2 {
+		font-size: 42px;
+		color: #1a1a1a;
+		margin-bottom: 16px;
+	}
+
+	.section-header p {
+		font-size: 20px;
+		color: #666;
+	}
+
+	.advantages-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 32px;
+		margin-bottom: 80px;
+	}
+
+	.advantage-card {
+		text-align: center;
+		padding: 32px 24px;
+		border-radius: 12px;
+		transition: all 0.3s ease;
+	}
+
+	.advantage-card:hover {
+		background: #f8f9fa;
+		transform: translateY(-4px);
+	}
+
+	.advantage-icon {
+		font-size: 48px;
+		margin-bottom: 20px;
+	}
+
+	.advantage-card h3 {
+		font-size: 22px;
+		color: #1a1a1a;
+		margin-bottom: 12px;
+	}
+
+	.advantage-card p {
+		color: #666;
+		font-size: 16px;
+		line-height: 1.6;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 40px;
+		background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+		padding: 60px 40px;
+		border-radius: 20px;
+		box-shadow: 0 10px 40px rgba(255, 165, 0, 0.2);
+	}
+
+	.stat-item {
+		text-align: center;
+		color: white;
+	}
+
+	.stat-number {
+		font-size: 48px;
+		font-weight: 800;
+		margin-bottom: 8px;
+		line-height: 1;
+	}
+
+	.stat-label {
+		font-size: 16px;
+		font-weight: 500;
+		opacity: 0.95;
+	}
+
+	@media (max-width: 768px) {
+		.section-header h2 {
+			font-size: 32px;
+		}
+
+		.section-header p {
+			font-size: 18px;
+		}
+
+		.advantages-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
+			margin-bottom: 60px;
+		}
+
+		.stats {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 32px;
+			padding: 40px 24px;
+		}
+
+		.stat-number {
+			font-size: 36px;
+		}
+
+		.stat-label {
+			font-size: 14px;
+		}
+	}
+</style>
